@@ -1,0 +1,6 @@
+{
+  "name": "PitchPilot AI",
+  "description": "An intelligent startup development and critical evaluation platform that guides founders from raw idea to Lean Canvas, reality check, market analysis, financial projections, and investor pitch deck.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

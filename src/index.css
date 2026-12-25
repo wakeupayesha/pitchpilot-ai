@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #0B1120;
+  --color-navy-900: #111A2E;
+  --color-navy-850: #162038;
+  --color-navy-800: #1C2944;
+  --color-navy-border: #243352;
+  --color-brand-purple: #7C5CFC;
+  --color-brand-purple-hover: #6D4CF0;
+  --color-brand-cyan: #22B8CF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B1120;
+    color: #E6ECF5;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #7C5CFC;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #243352;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #33466E;
+}
+
+/* Crisp print stylesheet for PDF exports */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
